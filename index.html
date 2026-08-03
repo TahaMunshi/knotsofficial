@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Knots Official — Every thread tells a story</title>
+<meta name="description" content="Knots Official — handcrafted bandhani bridal wear. More than a label; a link to the past, lovingly knotted into the present." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="is-loading">
+
+<!-- ────────── grain + vignette overlays ────────── -->
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ────────── custom cursor ────────── -->
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true">
+  <span class="cursor-label">VIEW</span>
+  <svg class="cursor-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+</div>
+
+<!-- ────────── preloader ────────── -->
+<div class="preloader" id="preloader">
+  <div class="preloader__inner">
+    <svg class="monogram" viewBox="0 0 200 200" aria-label="Knots monogram">
+      <circle class="monogram__ring" cx="100" cy="100" r="88"/>
+      <path class="monogram__k" d="M62 58 L62 142 M62 100 L112 58 M62 100 L114 142"/>
+      <path class="monogram__s" d="M138 70 C138 56 112 56 112 70 C112 86 140 92 140 110 C140 128 112 128 112 112"/>
+    </svg>
+    <p class="preloader__word"><span>KNOTS</span> <span>OFFICIAL</span></p>
+    <div class="preloader__bar"><i></i></div>
+    <p class="preloader__count"><span id="loadCount">0</span>%</p>
+  </div>
+</div>
+
+<!-- ────────── header ────────── -->
+<header class="header" id="header">
+  <a class="header__brand" href="#top" data-cursor="link">
+    <svg viewBox="0 0 200 200" class="header__mark"><circle cx="100" cy="100" r="88"/><path d="M62 58 L62 142 M62 100 L112 58 M62 100 L114 142"/><path d="M138 70 C138 56 112 56 112 70 C112 86 140 92 140 110 C140 128 112 128 112 112"/></svg>
+    <span>Knots Official</span>
+  </a>
+  <nav class="header__nav">
+    <a href="#craft" data-cursor="link"><span data-label="Craft">Craft</span></a>
+    <a href="#collection" data-cursor="link"><span data-label="Collection">Collection</span></a>
+    <a href="#atelier" data-cursor="link"><span data-label="Atelier">Atelier</span></a>
+  </nav>
+  <button class="header__menu" id="menuBtn" data-cursor="link" aria-label="Open menu">
+    <span class="header__menuLabel">Menu</span>
+    <span class="header__burger"><i></i><i></i></span>
+  </button>
+</header>
+
+<!-- ────────── fullscreen menu ────────── -->
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu__bg"></div>
+  <div class="menu__body">
+    <ul class="menu__list">
+      <li><a href="#story" data-cursor="link"><em>01</em><span>The Story</span></a></li>
+      <li><a href="#craft" data-cursor="link"><em>02</em><span>The Craft</span></a></li>
+      <li><a href="#collection" data-cursor="link"><em>03</em><span>Collection</span></a></li>
+      <li><a href="#atelier" data-cursor="link"><em>04</em><span>Atelier</span></a></li>
+      <li><a href="#visit" data-cursor="link"><em>05</em><span>Book a Fitting</span></a></li>
+    </ul>
+    <div class="menu__foot">
+      <div><p class="mono">Instagram</p><a data-cta="instagram" data-cursor="link" target="_blank" rel="noopener noreferrer">@knots_official</a></div>
+      <div><p class="mono">WhatsApp</p><a data-cta="whatsapp" data-cursor="link" target="_blank" rel="noopener noreferrer">Message us</a></div>
+      <div><p class="mono">Enquiries</p><a href="#" data-cursor="link">hello@knotsofficial.in</a></div>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- ════════════ HERO ════════════ -->
+  <section class="hero" id="hero">
+    <!-- Drop a 4K still at media/hero-dupatta.jpg (.png/.webp/.jpeg also work) and
+         it becomes the shader's source automatically; without it the shader renders
+         a procedurally painted bandhani saree in the same colourway. -->
+    <canvas class="hero__canvas" id="heroGl" aria-hidden="true"></canvas>
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <p class="hero__eyebrow" data-split="chars">EST. IN THREAD &amp; MEMORY</p>
+      <h1 class="hero__title">
+        <span class="hero__line" data-split="chars">KNOTS</span>
+        <span class="hero__line hero__line--alt" data-split="chars">OFFICIAL</span>
+      </h1>
+      <p class="hero__sub" data-split="words">At Knots, every thread tells a story.</p>
+      <div class="hero__cta">
+        <a class="cta cta--wa magnetic" data-cta="whatsapp" data-cursor="link" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Z"/><path d="M8.5 7.6c.2-.4.4-.4.7-.4h.6c.2 0 .5 0 .7.5l.9 2c.1.3.1.5 0 .7l-.4.6c-.1.2-.3.3-.1.6a7 7 0 0 0 3.2 2.8c.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.6-.1l2 1c.3.1.4.3.4.5v.7c-.1.4-.6 1.1-1.4 1.2-1.3.2-3-.4-4.7-1.6a11 11 0 0 1-3.6-4.4c-.5-1.2-.4-2.4-.2-3.3Z"/></svg>
+          <span>WhatsApp us</span>
+        </a>
+        <a class="cta cta--ig magnetic" data-cta="instagram" data-cursor="link" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.2"/></svg>
+          <span>Instagram DM</span>
+        </a>
+      </div>
+    </div>
+    <div class="hero__scroll">
+      <span class="hero__scrollLabel">SCROLL TO EXPLORE</span>
+      <span class="hero__scrollLine"><i></i></span>
+    </div>
+    <div class="hero__meta">
+      <p><b data-count="1462">0</b> followers</p>
+      <p><b data-count="182">0</b> following</p>
+    </div>
+  </section>
+
+  <!-- ════════════ MANIFESTO ════════════ -->
+  <section class="manifesto" id="story">
+    <p class="manifesto__text" id="manifestoText" data-split="words">Knots is more than a label — it is a link to the past, lovingly knotted into the present, and carried forward by the women who wear it.</p>
+  </section>
+
+  <!-- ════════════ MARQUEE ════════════ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track" id="marqueeTrack">
+      <span>BANDHANI</span><i>✦</i><span>GHARCHOLA</span><i>✦</i><span>LEHERIYA</span><i>✦</i><span>CHIKANKARI</span><i>✦</i><span>ZARDOZI</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- ════════════ CRAFT — horizontal pinned rail ════════════ -->
+  <section class="craft" id="craft">
+    <div class="craft__pin">
+      <div class="craft__head">
+        <p class="mono">02 — The Craft</p>
+        <h2 data-split="words">Tied by hand, one knot at a time</h2>
+      </div>
+      <div class="craft__rail" id="craftRail">
+        <article class="card" data-cursor="view" data-tint="#8E1D2A">
+          <div class="card__art" data-pattern="bandhej" data-hue="#8E1D2A" data-hue2="#E0A93F"></div>
+          <div class="card__meta"><h3>Bandhej Odhani</h3><p>Marigold &amp; madder</p></div>
+        </article>
+        <article class="card" data-cursor="view" data-tint="#4A1B3D">
+          <div class="card__art" data-pattern="jaal" data-hue="#4A1B3D" data-hue2="#F2ECE3"></div>
+          <div class="card__meta"><h3>Chikan Jaal</h3><p>Plum &amp; ivory</p></div>
+        </article>
+        <article class="card" data-cursor="view" data-tint="#10474C">
+          <div class="card__art" data-pattern="leheriya" data-hue="#10474C" data-hue2="#1B3A8C"></div>
+          <div class="card__meta"><h3>Leheriya Dupatta</h3><p>Teal &amp; indigo</p></div>
+        </article>
+        <article class="card" data-cursor="view" data-tint="#B4471F">
+          <div class="card__art" data-pattern="bandhej" data-hue="#B4471F" data-hue2="#F2C14E"></div>
+          <div class="card__meta"><h3>Gharchola Saree</h3><p>Vermilion &amp; gold</p></div>
+        </article>
+        <article class="card" data-cursor="view" data-tint="#1B3A8C">
+          <div class="card__art" data-pattern="jaal" data-hue="#1B3A8C" data-hue2="#C9962E"></div>
+          <div class="card__meta"><h3>Zardozi Veil</h3><p>Indigo &amp; antique zari</p></div>
+        </article>
+      </div>
+      <div class="craft__progress"><i id="craftBar"></i></div>
+    </div>
+  </section>
+
+  <!-- ════════════ THREAD / interactive knot ════════════ -->
+  <section class="thread">
+    <canvas class="thread__canvas" id="threadCanvas" aria-hidden="true"></canvas>
+    <div class="thread__copy">
+      <p class="mono">A single thread</p>
+      <h2 data-split="words">Move your cursor. Pull the thread.</h2>
+      <p class="thread__note">Every Knots piece begins the same way — a length of untouched cloth, gathered and bound by hand, thousands of times over, before a drop of dye is ever poured.</p>
+    </div>
+  </section>
+
+  <!-- ════════════ COLLECTION ════════════ -->
+  <section class="collection" id="collection">
+    <div class="collection__head">
+      <p class="mono">03 — Collection</p>
+      <h2 data-split="words">Bridal, in the old way</h2>
+    </div>
+    <div class="collection__grid">
+      <article class="tile tile--tall" data-cursor="view" data-reveal>
+        <div class="tile__art" data-pattern="bandhej" data-hue="#8E1D2A" data-hue2="#E0A93F"></div>
+        <div class="tile__cap"><h3>Sindoor</h3><span>Bridal Odhani</span></div>
+      </article>
+      <article class="tile" data-cursor="view" data-reveal>
+        <div class="tile__art" data-pattern="jaal" data-hue="#4A1B3D" data-hue2="#F2ECE3"></div>
+        <div class="tile__cap"><h3>Roshni</h3><span>Chikankari Kurta Set</span></div>
+      </article>
+      <article class="tile" data-cursor="view" data-reveal>
+        <div class="tile__art" data-pattern="leheriya" data-hue="#10474C" data-hue2="#2E8B8B"></div>
+        <div class="tile__cap"><h3>Nazar</h3><span>Leheriya Lehenga</span></div>
+      </article>
+      <article class="tile tile--wide" data-cursor="view" data-reveal>
+        <div class="tile__art" data-pattern="bandhej" data-hue="#B4471F" data-hue2="#F2C14E"></div>
+        <div class="tile__cap"><h3>Haldi</h3><span>Gharchola Saree</span></div>
+      </article>
+      <article class="tile" data-cursor="view" data-reveal>
+        <div class="tile__art" data-pattern="jaal" data-hue="#1B3A8C" data-hue2="#C9962E"></div>
+        <div class="tile__cap"><h3>Raat</h3><span>Zardozi Veil</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ════════════ THE BRIDE — floating portrait ════════════
+       Save the portrait as media/bride.jpg (.png/.webp/.jpeg also work).
+       The frame drifts up and across the viewport as this section scrolls. -->
+  <section class="bride" id="bride">
+    <div class="bride__float" id="brideFloat" aria-hidden="true">
+      <div class="bride__frame">
+        <img id="brideImg" alt="" />
+        <div class="bride__missing" id="brideMissing">
+          <span class="mono">media/bride.jpg</span>
+          <p>Save the portrait here</p>
+        </div>
+      </div>
+    </div>
+    <div class="bride__copy">
+      <p class="mono">The Bride</p>
+      <h2 data-split="words">Worn once. Kept for a lifetime.</h2>
+      <p class="bride__note">A Knots bridal is cut to one woman's measure and finished by hand in her own colours. What she wears down the aisle is meant to be folded away and handed on.</p>
+    </div>
+  </section>
+
+  <!-- ════════════ ATELIER — process ════════════ -->
+  <section class="atelier" id="atelier">
+    <div class="atelier__head">
+      <p class="mono">04 — Atelier</p>
+      <h2 data-split="words">Four hands, ninety days</h2>
+    </div>
+    <ol class="steps">
+      <li data-reveal><em>01</em><h3>The Cloth</h3><p>Handloom georgette and mulberry silk, sourced by the bolt and washed thrice before it is ever touched.</p></li>
+      <li data-reveal><em>02</em><h3>The Binding</h3><p>Up to 40,000 knots tied with the fingernail alone. No needle. No machine. Only the hands of women who learned it from their mothers.</p></li>
+      <li data-reveal><em>03</em><h3>The Dye</h3><p>Madder, marigold, indigo and pomegranate rind. Colour is coaxed, never forced — a single ground takes eleven days to hold.</p></li>
+      <li data-reveal><em>04</em><h3>The Opening</h3><p>The knots are released by the bride herself, revealing the pattern for the first time. This is where the piece becomes hers.</p></li>
+    </ol>
+  </section>
+
+  <!-- ════════════ QUOTE ════════════ -->
+  <section class="quote">
+    <blockquote data-split="words">"She wore her grandmother's odhani. We simply learned to tie it again."</blockquote>
+    <cite>— Sam &amp; Riya, Founders</cite>
+  </section>
+
+  <!-- ════════════ CTA / VISIT ════════════ -->
+  <section class="visit" id="visit">
+    <div class="visit__inner">
+      <p class="mono">05 — Visit</p>
+      <h2 class="visit__title" data-split="chars">BOOK A FITTING</h2>
+      <p class="visit__note">Private appointments by arrangement. Bridal commissions open ninety days ahead.</p>
+      <div class="visit__actions">
+        <a class="btn magnetic" data-cta="whatsapp" data-cursor="link" target="_blank" rel="noopener noreferrer"><span>Enquire on WhatsApp</span></a>
+        <a class="btn btn--ghost magnetic" data-cta="instagram" data-cursor="link" target="_blank" rel="noopener noreferrer"><span>Message on Instagram</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ FOOTER ════════════ -->
+  <footer class="footer">
+    <div class="footer__top">
+      <svg viewBox="0 0 200 200" class="footer__mark"><circle cx="100" cy="100" r="88"/><path d="M62 58 L62 142 M62 100 L112 58 M62 100 L114 142"/><path d="M138 70 C138 56 112 56 112 70 C112 86 140 92 140 110 C140 128 112 128 112 112"/></svg>
+      <p class="footer__line">At Knots, every thread tells a story.</p>
+    </div>
+    <div class="footer__cols">
+      <div><p class="mono">Follow</p><a data-cta="instagram" data-cursor="link" target="_blank" rel="noopener noreferrer">@knots_official</a></div>
+      <div><p class="mono">WhatsApp</p><a data-cta="whatsapp" data-cursor="link" target="_blank" rel="noopener noreferrer">Message us</a></div>
+      <div><p class="mono">Write</p><a href="mailto:hello@knotsofficial.in" data-cursor="link">hello@knotsofficial.in</a></div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Knots Official</span>
+      <span>Handmade</span>
+    </div>
+  </footer>
+
+</main>
+
+<script src="./config.js"></script>
+<script src="./textures.js"></script>
+<script src="./hero.js"></script>
+<script src="./main.js"></script>
+</body>
+</html>
