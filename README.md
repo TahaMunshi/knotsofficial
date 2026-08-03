@@ -31,15 +31,16 @@ window.KNOTS = {
 ## Imagery
 
 Most of the page ships with no image assets — the textile swatches are
-generated as inline SVG, and the hero is a WebGL cloth shader drawing a
-procedurally painted bandhani saree.
+generated as inline SVG, and the hero is an interactive golden line-art
+peacock drawn on canvas: it assembles when the cursor rests at the centre
+of the screen, turns to follow the cursor, and unravels into loose strands
+toward the edges.
 
-Two optional photographs override the generated art when present:
+Photographic assets shipped in `media/`:
 
 | Path | Used for |
 | --- | --- |
-| `media/hero-dupatta.{jpg,jpeg,png,webp}` | Hero background, distorted by the wind shader |
-| `media/bride.{jpg,jpeg,png,webp}` | Portrait that floats through the Bride section |
+| `media/fabric-*.png` | Craft cards and collection tiles |
 
 Export these around 1200–2000px on the long edge. Larger files download slowly
 for no visible gain; the page logs a console warning when a source is oversized.
@@ -51,7 +52,7 @@ for no visible gain; the page logs a console warning when a source is oversized.
 | `index.html` | Markup |
 | `styles.css` | All styling |
 | `config.js` | Contact details |
-| `textures.js` | Procedural saree, shared by the hero and elsewhere |
-| `hero.js` | Hero cloth shader (WebGL) |
+| `textures.js` | Procedural saree textures |
+| `hero.js` | Hero peacock line art (canvas) |
 | `main.js` | Cursor, split-text, scroll effects, CTA wiring |
 | `server.cjs` | Static file server |

@@ -75,9 +75,9 @@
 
   <!-- ════════════ HERO ════════════ -->
   <section class="hero" id="hero">
-    <!-- Drop a 4K still at media/hero-dupatta.jpg (.png/.webp/.jpeg also work) and
-         it becomes the shader's source automatically; without it the shader renders
-         a procedurally painted bandhani saree in the same colourway. -->
+    <!-- Golden line-art peacock (see hero.js). It assembles when the cursor
+         rests at the centre of the screen and unravels into loose strands as
+         the cursor drifts toward the edges. -->
     <canvas class="hero__canvas" id="heroGl" aria-hidden="true"></canvas>
     <div class="hero__scrim" aria-hidden="true"></div>
     <div class="hero__inner">
@@ -128,24 +128,24 @@
         <h2 data-split="words">Tied by hand, one knot at a time</h2>
       </div>
       <div class="craft__rail" id="craftRail">
-        <article class="card" data-cursor="view" data-tint="#8E1D2A">
-          <div class="card__art" data-pattern="bandhej" data-hue="#8E1D2A" data-hue2="#E0A93F"></div>
+        <article class="card" data-cursor="view">
+          <div class="card__art"><img src="./media/fabric-bandhej.png" alt="Deep red bandhani silk with gold zari border" loading="lazy" decoding="async"></div>
           <div class="card__meta"><h3>Bandhej Odhani</h3><p>Marigold &amp; madder</p></div>
         </article>
-        <article class="card" data-cursor="view" data-tint="#4A1B3D">
-          <div class="card__art" data-pattern="jaal" data-hue="#4A1B3D" data-hue2="#F2ECE3"></div>
+        <article class="card" data-cursor="view">
+          <div class="card__art"><img src="./media/fabric-chikan.png" alt="Ivory chikankari embroidery on plum muslin" loading="lazy" decoding="async"></div>
           <div class="card__meta"><h3>Chikan Jaal</h3><p>Plum &amp; ivory</p></div>
         </article>
-        <article class="card" data-cursor="view" data-tint="#10474C">
-          <div class="card__art" data-pattern="leheriya" data-hue="#10474C" data-hue2="#1B3A8C"></div>
+        <article class="card" data-cursor="view">
+          <div class="card__art"><img src="./media/fabric-leheriya.png" alt="Teal and indigo leheriya tie-dye silk" loading="lazy" decoding="async"></div>
           <div class="card__meta"><h3>Leheriya Dupatta</h3><p>Teal &amp; indigo</p></div>
         </article>
-        <article class="card" data-cursor="view" data-tint="#B4471F">
-          <div class="card__art" data-pattern="bandhej" data-hue="#B4471F" data-hue2="#F2C14E"></div>
+        <article class="card" data-cursor="view">
+          <div class="card__art"><img src="./media/fabric-gharchola.png" alt="Vermilion gharchola with woven gold checks" loading="lazy" decoding="async"></div>
           <div class="card__meta"><h3>Gharchola Saree</h3><p>Vermilion &amp; gold</p></div>
         </article>
-        <article class="card" data-cursor="view" data-tint="#1B3A8C">
-          <div class="card__art" data-pattern="jaal" data-hue="#1B3A8C" data-hue2="#C9962E"></div>
+        <article class="card" data-cursor="view">
+          <div class="card__art"><img src="./media/fabric-zardozi.png" alt="Antique gold zardozi on midnight velvet" loading="lazy" decoding="async"></div>
           <div class="card__meta"><h3>Zardozi Veil</h3><p>Indigo &amp; antique zari</p></div>
         </article>
       </div>
@@ -171,45 +171,25 @@
     </div>
     <div class="collection__grid">
       <article class="tile tile--tall" data-cursor="view" data-reveal>
-        <div class="tile__art" data-pattern="bandhej" data-hue="#8E1D2A" data-hue2="#E0A93F"></div>
+        <div class="tile__art"><img src="./media/fabric-lehenga.png" alt="Scarlet bridal lehenga with dense gold embroidery" loading="lazy" decoding="async"></div>
         <div class="tile__cap"><h3>Sindoor</h3><span>Bridal Odhani</span></div>
       </article>
       <article class="tile" data-cursor="view" data-reveal>
-        <div class="tile__art" data-pattern="jaal" data-hue="#4A1B3D" data-hue2="#F2ECE3"></div>
+        <div class="tile__art"><img src="./media/fabric-chikan.png" alt="Ivory chikankari embroidery on plum muslin" loading="lazy" decoding="async"></div>
         <div class="tile__cap"><h3>Roshni</h3><span>Chikankari Kurta Set</span></div>
       </article>
       <article class="tile" data-cursor="view" data-reveal>
-        <div class="tile__art" data-pattern="leheriya" data-hue="#10474C" data-hue2="#2E8B8B"></div>
+        <div class="tile__art"><img src="./media/fabric-leheriya.png" alt="Teal and indigo leheriya tie-dye silk" loading="lazy" decoding="async"></div>
         <div class="tile__cap"><h3>Nazar</h3><span>Leheriya Lehenga</span></div>
       </article>
       <article class="tile tile--wide" data-cursor="view" data-reveal>
-        <div class="tile__art" data-pattern="bandhej" data-hue="#B4471F" data-hue2="#F2C14E"></div>
+        <div class="tile__art"><img src="./media/fabric-gharchola.png" alt="Vermilion gharchola with woven gold checks" loading="lazy" decoding="async"></div>
         <div class="tile__cap"><h3>Haldi</h3><span>Gharchola Saree</span></div>
       </article>
       <article class="tile" data-cursor="view" data-reveal>
-        <div class="tile__art" data-pattern="jaal" data-hue="#1B3A8C" data-hue2="#C9962E"></div>
+        <div class="tile__art"><img src="./media/fabric-zardozi.png" alt="Antique gold zardozi on midnight velvet" loading="lazy" decoding="async"></div>
         <div class="tile__cap"><h3>Raat</h3><span>Zardozi Veil</span></div>
       </article>
-    </div>
-  </section>
-
-  <!-- ════════════ THE BRIDE — floating portrait ════════════
-       Save the portrait as media/bride.jpg (.png/.webp/.jpeg also work).
-       The frame drifts up and across the viewport as this section scrolls. -->
-  <section class="bride" id="bride">
-    <div class="bride__float" id="brideFloat" aria-hidden="true">
-      <div class="bride__frame">
-        <img id="brideImg" alt="" />
-        <div class="bride__missing" id="brideMissing">
-          <span class="mono">media/bride.jpg</span>
-          <p>Save the portrait here</p>
-        </div>
-      </div>
-    </div>
-    <div class="bride__copy">
-      <p class="mono">The Bride</p>
-      <h2 data-split="words">Worn once. Kept for a lifetime.</h2>
-      <p class="bride__note">A Knots bridal is cut to one woman's measure and finished by hand in her own colours. What she wears down the aisle is meant to be folded away and handed on.</p>
     </div>
   </section>
 
@@ -266,7 +246,6 @@
 </main>
 
 <script src="./config.js"></script>
-<script src="./textures.js"></script>
 <script src="./hero.js"></script>
 <script src="./main.js"></script>
 </body>

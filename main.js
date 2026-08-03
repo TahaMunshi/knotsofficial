@@ -195,87 +195,7 @@ const io = new IntersectionObserver(entries => {
 
 document.querySelectorAll('[data-split], [data-reveal]').forEach(el => io.observe(el));
 
-/* ───────────────────────── 6. FLOATING BRIDE PORTRAIT ──────
-   A fixed frame that drifts diagonally up across the viewport as its
-   section scrolls past. Nothing is pinned — the page scrolls normally
-   and this just reads the section's position each frame.            */
-
-function brideFloat(){
-  const section = document.querySelector('.bride');
-  const float   = document.getElementById('brideFloat');
-  const img     = document.getElementById('brideImg');
-  const missing = document.getElementById('brideMissing');
-  if (!section || !float) return;
-
-  // load the portrait in whichever format it was saved
-  const CANDIDATES = ['./media/bride.jpg', './media/bride.jpeg',
-                      './media/bride.png', './media/bride.webp',
-                      // also accept it dropped straight into the project root
-                      './bride.jpg', './bride.jpeg', './bride.png', './bride.webp'];
-  (function tryLoad(i){
-    if (i >= CANDIDATES.length){
-      console.warn('[Knots] No media/bride.* found — showing the placeholder frame.');
-      return;
-    }
-    const probe = new Image();
-    probe.onload  = () => {
-      // intrinsic size keeps layout stable; async decode keeps a large
-      // photograph off the main thread while it is being rasterised
-      img.width  = probe.naturalWidth;
-      img.height = probe.naturalHeight;
-      img.decoding = 'async';
-      img.loading  = 'lazy';
-      img.src = CANDIDATES[i];
-      img.classList.add('is-ready');
-      missing.remove();
-      section.dataset.bride = `${probe.naturalWidth}x${probe.naturalHeight}`;
-
-      const mp = (probe.naturalWidth * probe.naturalHeight) / 1e6;
-      if (mp > 6) console.warn(
-        `[Knots] bride image is ${probe.naturalWidth}x${probe.naturalHeight} (${mp.toFixed(1)}MP) ` +
-        `but displays at ~${float.offsetWidth}px wide. Export ~1200px wide to cut the download.`);
-    };
-    probe.onerror = () => tryLoad(i + 1);
-    probe.src = CANDIDATES[i];
-  })(0);
-
-  let x = 0, y = 0;   // lerped, so the drift lags the scroll slightly
-
-  return function updateBride(){
-    const r = section.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight){
-      if (float.style.opacity !== '0') float.style.opacity = '0';
-      return;
-    }
-
-    // 0 as the section's top reaches the bottom of the screen, 1 as its
-    // bottom leaves the top — so the drift spans the whole pass-through
-    const span = r.height + innerHeight;
-    const p = clamp((innerHeight - r.top) / span, 0, 1);
-
-    const w = float.offsetWidth, h = float.offsetHeight;
-    // rises up the left of the frame, drifting right — the copy sits on the
-    // right, so the two never collide
-    const tx = lerp(-w * 0.30, innerWidth * 0.24, p);
-    const ty = lerp(innerHeight * 1.02, -h * 0.30, p);
-
-    x = lerp(x, tx, .12);
-    y = lerp(y, ty, .12);
-
-    const rot   = -7 + p * 13;                       // slow turn as it rises
-    const scale = 0.86 + Math.sin(p * Math.PI) * 0.16;  // nearest at mid-pass
-    let fade    = Math.min(1, p / .12) * Math.min(1, (1 - p) / .12);
-    if (innerWidth < 820) fade *= 0.45;              // keep the copy readable
-
-    float.style.opacity = String(fade);
-    float.style.transform =
-      `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-  };
-}
-
-let updateBride = () => {};
-
-/* ───────────────────────── 7. SCROLL DRIVER ──────────────── */
+/* ───────────────────────── 6. SCROLL DRIVER ──────────────── */
 
 const rail  = document.getElementById('craftRail');
 const craft = document.querySelector('.craft');
@@ -296,8 +216,6 @@ function progressOf(section){
 function onFrame(){
   // header state
   header.classList.toggle('is-solid', scrollY > innerHeight * .6);
-
-  updateBride();
 
   // craft: pinned horizontal rail
   const cp = progressOf(craft);
@@ -343,7 +261,7 @@ function threadCanvas(){
   const N = 4, SEG = 90;
   const strands = Array.from({ length:N }, (_, i) => ({
     pts: Array.from({ length:SEG }, () => ({ x:w/2, y:h/2 })),
-    hue: ['rgba(201,150,46,', 'rgba(142,29,42,', 'rgba(16,71,76,', 'rgba(242,236,227,'][i],
+    hue: ['rgba(229,195,106,', 'rgba(201,150,46,', 'rgba(150,110,40,', 'rgba(242,236,227,'][i],
     lag: .16 - i * .028,
     a:   .55 - i * .1
   }));
@@ -479,7 +397,6 @@ if (!coarse) document.querySelectorAll('.magnetic').forEach(el => {
 
 function boot(){
   requestAnimationFrame(onFrame);
-  updateBride = brideFloat() || updateBride;
   if (!reduce){ window.initHeroCloth(); threadCanvas(); }
 }
 
