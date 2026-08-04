@@ -105,6 +105,7 @@ if (grid && products.length){
 
 const burger = document.getElementById('burger');
 const nav    = document.getElementById('nav');
+const header = document.getElementById('header');
 
 burger?.addEventListener('click', () => {
   const open = nav.classList.toggle('is-open');
@@ -116,6 +117,13 @@ nav?.addEventListener('click', e => {
     burger.setAttribute('aria-expanded', 'false');
   }
 });
+
+/* glass pill tightens slightly once the visitor starts scrolling */
+const onScrollHeader = () => {
+  header?.classList.toggle('is-scrolled', window.scrollY > 24);
+};
+onScrollHeader();
+window.addEventListener('scroll', onScrollHeader, { passive:true });
 
 /* ── hero peacock ────────────────────────────────────────── */
 
