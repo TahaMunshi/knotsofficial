@@ -20,7 +20,7 @@ function waLink(message){
   if (!waNumber) return null;
   return `https://wa.me/${waNumber}?text=${encodeURIComponent(message || cfg.message || '')}`;
 }
-const igLink = igHandle ? `https://ig.me/m/${igHandle}` : null;
+const igLink = igHandle ? `https://www.instagram.com/${igHandle}/` : null;
 
 function wireCta(root = document){
   root.querySelectorAll('[data-cta]').forEach(a => {
