@@ -12,7 +12,7 @@ export function CategoryBento({ onExplorePillar }: CategoryBentoProps) {
       aria-labelledby="bento-heading"
       className="w-full scroll-mt-16 border-b border-[#1E1916]/12 bg-[#F2EAE0]"
     >
-      <div className="flex w-full flex-col justify-between gap-4 border-b border-[#1E1916]/12 px-6 py-10 md:flex-row md:items-end md:px-14">
+      <div className="flex w-full flex-col justify-between gap-4 border-b border-[#1E1916]/12 px-5 py-8 sm:px-6 sm:py-10 md:flex-row md:items-end md:px-14">
         <div>
           <p className="micro-label text-[#8B1E24]">
             Curated Craft Architecture
@@ -37,7 +37,7 @@ export function CategoryBento({ onExplorePillar }: CategoryBentoProps) {
             key={pillar.id}
             type="button"
             onClick={() => onExplorePillar(pillar.category, pillar.lookIndex)}
-            className={`group relative isolate min-h-[340px] overflow-hidden bg-[#120F0D] text-left md:min-h-[420px] ${pillar.spanClass}`}
+            className={`group relative isolate min-h-[260px] overflow-hidden bg-[#120F0D] text-left sm:min-h-[320px] md:min-h-[420px] ${pillar.spanClass}`}
           >
             <img
               src={pillar.image}

@@ -74,14 +74,14 @@ export function RunwayShowcase({
       className="w-full scroll-mt-16 border-b border-[#1E1916]/12 bg-[#FAF6EE]"
     >
       {/* Full-width edge-to-edge header bar */}
-      <div className="flex w-full flex-col justify-between gap-6 border-b border-[#1E1916]/12 px-6 py-10 md:px-14 lg:flex-row lg:items-end">
+      <div className="flex w-full flex-col justify-between gap-5 border-b border-[#1E1916]/12 px-5 py-8 sm:px-6 sm:py-10 md:px-14 lg:flex-row lg:items-end">
         <div>
           <p className="micro-label text-[#8B1E24]">
             Interactive Couture Runway
           </p>
           <h2
             id="runway-heading"
-            className="font-editorial mt-2 text-4xl leading-[1.02] text-[#120F0D] md:text-6xl"
+            className="font-editorial mt-2 text-3xl leading-[1.02] text-[#120F0D] sm:text-4xl md:text-6xl"
           >
             The Atelier Showcase
           </h2>
@@ -90,7 +90,7 @@ export function RunwayShowcase({
         <div
           role="group"
           aria-label="Filter looks by craft"
-          className="flex flex-wrap items-center gap-2"
+          className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
         >
           {CATEGORIES.map((cat) => {
             const active = cat === activeCategory;
@@ -100,7 +100,7 @@ export function RunwayShowcase({
                 type="button"
                 aria-pressed={active}
                 onClick={() => onSelectCategory(cat)}
-                className={`px-5 py-2.5 text-[11px] font-medium tracking-[0.18em] uppercase transition-all duration-300 ${
+                className={`shrink-0 px-4 py-2 text-[10.5px] font-medium tracking-[0.18em] uppercase transition-all duration-300 sm:px-5 sm:py-2.5 sm:text-[11px] ${
                   active
                     ? 'bg-[#120F0D] text-[#FAF6EE]'
                     : 'border border-[#1E1916]/18 bg-transparent text-[#1E1916] hover:border-[#B88728] hover:bg-white/70'
@@ -173,7 +173,7 @@ export function RunwayShowcase({
         </div>
 
         {/* Right 6 cols: Editorial Dossier */}
-        <div className="flex flex-col justify-between px-6 py-12 md:px-14 md:py-16 lg:col-span-6">
+        <div className="flex flex-col justify-between px-5 py-9 sm:px-6 sm:py-12 md:px-14 md:py-16 lg:col-span-6">
           <div>
             <div className="flex items-center justify-between border-b border-[#1E1916]/12 pb-6">
               <span className="micro-label text-[#B88728]">
@@ -213,7 +213,7 @@ export function RunwayShowcase({
             </p>
 
             {/* Craft Specification Grid */}
-            <dl className="mt-10 grid grid-cols-1 gap-6 border-y border-[#1E1916]/12 py-7 sm:grid-cols-2">
+            <dl className="mt-8 grid grid-cols-2 gap-x-4 gap-y-5 border-y border-[#1E1916]/12 py-6 sm:mt-10 sm:gap-6 sm:py-7">
               <div>
                 <dt className="micro-label text-[#675D54]">Cloth &amp; Weave</dt>
                 <dd className="mt-1.5 text-sm font-medium text-[#120F0D]">
@@ -241,12 +241,12 @@ export function RunwayShowcase({
             </dl>
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             <a
               href={whatsappPieceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="knots-gold-cta inline-flex items-center gap-2.5 bg-[#120F0D] px-8 py-4 text-[11px] font-semibold tracking-[0.2em] text-[#FAF6EE] uppercase"
+              className="knots-gold-cta inline-flex w-full items-center justify-center gap-2.5 bg-[#120F0D] px-8 py-4 text-[11px] font-semibold tracking-[0.2em] text-[#FAF6EE] uppercase sm:w-auto"
             >
               <MessageCircle className="h-4 w-4 text-[#DFB253]" />
               <span>Enquire About {look.name}</span>
@@ -256,7 +256,7 @@ export function RunwayShowcase({
             <button
               type="button"
               onClick={() => setLockedMacro((v) => !v)}
-              className="inline-flex items-center gap-2 border border-[#1E1916]/25 px-6 py-4 text-[11px] font-medium tracking-[0.18em] text-[#120F0D] uppercase transition-colors hover:border-[#B88728] hover:bg-[#F2EAE0]"
+              className="inline-flex w-full items-center justify-center gap-2 border border-[#1E1916]/25 px-6 py-4 text-[11px] font-medium tracking-[0.18em] text-[#120F0D] uppercase transition-colors hover:border-[#B88728] hover:bg-[#F2EAE0] sm:w-auto"
             >
               <Layers className="h-3.5 w-3.5 text-[#B88728]" />
               <span>{lockedMacro ? 'Silhouette' : 'Macro Weave'}</span>

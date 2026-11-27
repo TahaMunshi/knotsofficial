@@ -33,9 +33,9 @@ export function Hero({ onSelectLook }: HeroProps) {
       aria-label="Knots Official Bridal Couture Hero"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="relative h-[100svh] min-h-[660px] w-full overflow-hidden bg-[#120F0D]"
+      className="relative h-[100svh] min-h-[600px] w-full overflow-hidden bg-[#120F0D]"
     >
-      {/* Crossfading full-bleed campaign slides */}
+      {/* Crossfading full-bleed campaign slides (right-biased focal point on mobile so bride stays framed) */}
       {HERO_SLIDES.map((slide, idx) => (
         <img
           key={slide.id}
@@ -43,39 +43,41 @@ export function Hero({ onSelectLook }: HeroProps) {
           alt={slide.alt}
           fetchPriority={idx === 0 ? 'high' : 'low'}
           decoding={idx === 0 ? 'sync' : 'async'}
-          className={`hero-slide ${idx === slideIndex ? 'is-active' : ''}`}
+          className={`hero-slide object-[68%_20%] md:object-[center_22%] ${
+            idx === slideIndex ? 'is-active' : ''
+          }`}
         />
       ))}
 
       {/* Editorial scrims */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-[#120F0D]/90 via-[#120F0D]/42 to-transparent max-md:from-[#120F0D]/86 max-md:via-[#120F0D]/55"
+        className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-[#120F0D]/90 via-[#120F0D]/42 to-transparent max-md:from-[#120F0D]/82 max-md:via-[#120F0D]/45"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-44 bg-gradient-to-t from-[#120F0D]/90 via-[#120F0D]/30 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-64 bg-gradient-to-t from-[#120F0D]/95 via-[#120F0D]/55 to-transparent md:h-44 md:from-[#120F0D]/90 md:via-[#120F0D]/30"
       />
 
       {/* Full-width edge-to-edge editorial copy */}
-      <div className="relative z-10 flex h-full w-full flex-col justify-end px-6 pb-14 pt-28 md:justify-center md:px-14 md:pb-16">
+      <div className="relative z-10 flex h-full w-full flex-col justify-end px-5 pb-8 pt-24 sm:px-6 sm:pb-12 md:justify-center md:px-14 md:pb-16 md:pt-28">
         <div className="max-w-[580px]">
-          <p className="micro-label mb-4 text-[#DFB253] drop-shadow-sm">
+          <p className="micro-label mb-3 text-[#DFB253] drop-shadow-sm md:mb-4">
             {activeSlide.kicker}
           </p>
 
-          <h1 className="font-editorial text-[clamp(3rem,6.6vw,5.6rem)] font-normal leading-[0.96] tracking-[-0.015em] text-[#FAF6EE]">
+          <h1 className="font-editorial text-[clamp(2.5rem,9vw,5.6rem)] font-normal leading-[0.96] tracking-[-0.015em] text-[#FAF6EE]">
             {activeSlide.title}
           </h1>
 
-          <p className="mt-5 max-w-[44ch] text-[15px] leading-[1.65] text-[#FAF6EE]/82 md:text-[16px]">
+          <p className="mt-4 max-w-[44ch] text-[14px] leading-[1.65] text-[#FAF6EE]/85 sm:text-[15px] md:mt-5 md:text-[16px]">
             {activeSlide.subtitle}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
             <a
               href="#runway"
-              className="knots-gold-cta inline-flex items-center gap-2.5 bg-[#DFB253] px-7 py-3.5 text-[11px] font-semibold tracking-[0.18em] text-[#120F0D] uppercase"
+              className="knots-gold-cta inline-flex w-full items-center justify-center gap-2.5 bg-[#DFB253] px-7 py-3.5 text-[11px] font-semibold tracking-[0.18em] text-[#120F0D] uppercase sm:w-auto"
             >
               <span>Enter the Runway</span>
               <ArrowDownRight className="h-4 w-4" />
@@ -85,40 +87,59 @@ export function Hero({ onSelectLook }: HeroProps) {
               href={getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-[#FAF6EE]/35 bg-[#120F0D]/35 px-6 py-3.5 text-[11px] font-medium tracking-[0.18em] text-[#FAF6EE] uppercase backdrop-blur-md transition-colors hover:border-[#DFB253] hover:bg-[#120F0D]/70"
+              className="inline-flex w-full items-center justify-center gap-2 border border-[#FAF6EE]/35 bg-[#120F0D]/45 px-6 py-3.5 text-[11px] font-medium tracking-[0.18em] text-[#FAF6EE] uppercase backdrop-blur-md transition-colors hover:border-[#DFB253] hover:bg-[#120F0D]/70 sm:w-auto"
             >
               <MessageCircle className="h-3.5 w-3.5 text-[#DFB253]" />
               <span>Book Consultation</span>
             </a>
           </div>
 
-          {/* Slide selector */}
-          <div className="mt-10 flex items-center gap-3">
-            {HERO_SLIDES.map((slide, idx) => (
-              <button
-                key={slide.id}
-                type="button"
-                onClick={() => setSlideIndex(idx)}
-                aria-label={`Show campaign slide ${idx + 1}`}
-                className="group flex items-center gap-2 py-1"
-              >
-                <span
-                  className={`block h-[2px] transition-all duration-500 ${
-                    idx === slideIndex
-                      ? 'w-14 bg-[#DFB253]'
-                      : 'w-6 bg-[#FAF6EE]/35 group-hover:bg-[#FAF6EE]/75'
-                  }`}
-                />
-              </button>
-            ))}
-            <span className="ml-2 text-[11px] tracking-[0.2em] text-[#FAF6EE]/65 uppercase">
-              0{slideIndex + 1} / 0{HERO_SLIDES.length}
-            </span>
+          {/* Slide selector + Mobile Featured Piece shortcut */}
+          <div className="mt-6 flex items-center justify-between gap-4 md:mt-10 md:justify-start">
+            <div className="flex items-center gap-2.5">
+              {HERO_SLIDES.map((slide, idx) => (
+                <button
+                  key={slide.id}
+                  type="button"
+                  onClick={() => setSlideIndex(idx)}
+                  aria-label={`Show campaign slide ${idx + 1}`}
+                  className="group flex items-center py-1"
+                >
+                  <span
+                    className={`block h-[2px] transition-all duration-500 ${
+                      idx === slideIndex
+                        ? 'w-11 bg-[#DFB253] sm:w-14'
+                        : 'w-5 bg-[#FAF6EE]/35 group-hover:bg-[#FAF6EE]/75 sm:w-6'
+                    }`}
+                  />
+                </button>
+              ))}
+              <span className="ml-1.5 text-[10px] tracking-[0.2em] text-[#FAF6EE]/70 uppercase sm:text-[11px]">
+                0{slideIndex + 1} / 0{HERO_SLIDES.length}
+              </span>
+            </div>
+
+            {/* Compact Featured Look pill for mobile */}
+            <button
+              type="button"
+              onClick={() => onSelectLook(activeSlide.featuredLookIndex)}
+              className="inline-flex items-center gap-2 border border-white/25 bg-[#120F0D]/70 px-3 py-1.5 text-left backdrop-blur-md md:hidden"
+            >
+              <img
+                src={featuredLook.lookImage}
+                alt=""
+                className="h-7 w-6 object-cover object-top"
+              />
+              <span className="font-editorial text-base leading-none text-[#FAF6EE]">
+                {featuredLook.name}
+              </span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#DFB253]" />
+            </button>
           </div>
         </div>
       </div>
 
-      {/* Sharp architectural Featured Look Pin Card with hover-to-peek macro */}
+      {/* Sharp architectural Featured Look Pin Card (Desktop) */}
       <button
         type="button"
         onClick={() => onSelectLook(activeSlide.featuredLookIndex)}

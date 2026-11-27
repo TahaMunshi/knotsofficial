@@ -23,26 +23,26 @@ export function Navbar() {
   return (
     <header
       className={`pointer-events-none fixed inset-x-0 top-0 z-50 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        scrolled ? 'px-4 pt-0 md:px-12' : 'px-0 pt-0'
+        scrolled ? 'px-2.5 pt-0 sm:px-4 md:px-12' : 'px-0 pt-0'
       }`}
     >
       <div className="relative mx-auto max-w-[1440px]">
         {/* Ambient golden halo emerging from behind the bottom of the half-pill when scrolled */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute -inset-x-6 top-4 bottom-[-10px] rounded-b-[48px] bg-gradient-to-r from-[#B88728]/0 via-[#DFB253]/38 to-[#B88728]/0 blur-2xl transition-opacity duration-700 ${
+          className={`pointer-events-none absolute -inset-x-4 top-4 bottom-[-10px] rounded-b-[48px] bg-gradient-to-r from-[#B88728]/0 via-[#DFB253]/38 to-[#B88728]/0 blur-2xl transition-opacity duration-700 md:-inset-x-6 ${
             scrolled ? 'opacity-100' : 'opacity-0'
           }`}
         />
 
         <div
-          className={`pointer-events-auto relative grid w-full grid-cols-3 items-center transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`pointer-events-auto relative grid w-full grid-cols-[auto_1fr_auto] items-center gap-2 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] lg:grid-cols-3 ${
             scrolled
-              ? 'grand-gold-pill rounded-t-none rounded-b-[36px] border-t-0 px-6 pt-4 pb-3.5 md:rounded-b-[48px] md:px-10 md:pt-5 md:pb-4'
-              : 'rounded-none border-b border-transparent bg-transparent px-6 py-5 md:px-14'
+              ? 'grand-gold-pill rounded-t-none rounded-b-[28px] border-t-0 px-4 pt-3.5 pb-3 sm:rounded-b-[36px] sm:px-6 sm:pt-4 sm:pb-3.5 md:rounded-b-[48px] md:px-10 md:pt-5 md:pb-4'
+              : 'rounded-none border-b border-transparent bg-transparent px-4 py-4 sm:px-6 sm:py-5 md:px-14'
           }`}
         >
-          {/* Left: Logo with Golden Glow (top only) + Desktop Nav / Mobile Menu */}
+          {/* Left: Sub-logo (top only) + Desktop Nav / Mobile Menu */}
           <div className="flex items-center justify-start gap-6">
             {!scrolled && (
               <a
@@ -76,7 +76,7 @@ export function Navbar() {
               onClick={() => setOpen((v) => !v)}
               aria-label={open ? 'Close menu' : 'Open menu'}
               aria-expanded={open}
-              className={`inline-flex h-9 w-9 items-center justify-center border border-white/25 text-[#FAF6EE] transition-all duration-500 lg:hidden ${
+              className={`inline-flex h-10 w-10 items-center justify-center border border-white/25 text-[#FAF6EE] transition-all duration-500 lg:hidden ${
                 scrolled ? 'rounded-full' : 'rounded-none'
               }`}
             >
@@ -84,17 +84,14 @@ export function Navbar() {
             </button>
           </div>
 
-          {/* Center: Larger Gold Calligraphic Wordmark */}
+          {/* Center: Gold Calligraphic Wordmark */}
           <div className="flex items-center justify-center">
-            <a
-              href="#top"
-              className="transition-opacity hover:opacity-85"
-            >
+            <a href="#top" className="transition-opacity hover:opacity-85">
               <span
                 className={`font-calligraphic text-gold-foil-light block whitespace-nowrap leading-[0.95] drop-shadow-[0_2px_14px_rgba(223,178,83,0.34)] transition-all duration-500 ${
                   scrolled
-                    ? 'text-[30px] sm:text-[36px]'
-                    : 'text-[34px] sm:text-[44px] md:text-[48px]'
+                    ? 'text-[26px] min-[400px]:text-[30px] sm:text-[36px]'
+                    : 'text-[28px] min-[400px]:text-[34px] sm:text-[44px] md:text-[48px]'
                 }`}
               >
                 {BRAND.name}
@@ -108,20 +105,25 @@ export function Navbar() {
               href={getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className={`knots-gold-cta inline-flex items-center gap-2 border border-[#DFB253]/70 bg-[#DFB253] px-4 py-2 text-[11px] font-semibold tracking-[0.18em] text-[#120F0D] uppercase transition-all duration-500 sm:px-5 ${
+              aria-label="Consult Atelier on WhatsApp"
+              className={`knots-gold-cta inline-flex items-center gap-2 border border-[#DFB253]/70 bg-[#DFB253] px-3.5 py-2.5 text-[10px] font-semibold tracking-[0.16em] text-[#120F0D] uppercase transition-all duration-500 sm:px-5 sm:py-2 sm:text-[11px] sm:tracking-[0.18em] ${
                 scrolled ? 'rounded-full' : 'rounded-none'
               }`}
             >
-              <MessageCircle className="h-3.5 w-3.5" />
+              <MessageCircle className="h-3.5 w-3.5 shrink-0" />
               <span className="hidden sm:inline">Consult Atelier</span>
-              <span className="sm:hidden">WhatsApp</span>
+              <span className="sm:hidden">Enquire</span>
             </a>
           </div>
         </div>
       </div>
 
       {open && (
-        <div className="grand-gold-pill pointer-events-auto mx-auto mt-2 flex max-w-[1440px] flex-col rounded-3xl px-5 py-3 lg:hidden">
+        <div
+          className={`grand-gold-pill pointer-events-auto mx-auto mt-1.5 flex max-w-[1440px] flex-col px-5 py-2 lg:hidden ${
+            scrolled ? 'rounded-3xl' : 'rounded-none'
+          }`}
+        >
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}

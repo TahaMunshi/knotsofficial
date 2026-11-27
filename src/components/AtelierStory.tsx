@@ -16,7 +16,7 @@ export function AtelierStory() {
         className="w-full scroll-mt-16 bg-[#120F0D] text-[#FAF6EE]"
       >
         <div className="grid w-full grid-cols-1 lg:grid-cols-12">
-          <div className="group relative min-h-[380px] overflow-hidden lg:col-span-6 lg:min-h-[640px]">
+          <div className="group relative min-h-[300px] overflow-hidden sm:min-h-[380px] lg:col-span-6 lg:min-h-[640px]">
             <img
               src="/media/craft-atelier-story.png"
               alt="Sunlit heritage embroidery atelier with crimson silk stretched on a wooden adda zardozi frame"
@@ -29,7 +29,7 @@ export function AtelierStory() {
             />
           </div>
 
-          <div className="flex flex-col justify-center px-6 py-16 md:px-14 md:py-20 lg:col-span-6">
+          <div className="flex flex-col justify-center px-5 py-12 sm:px-6 sm:py-16 md:px-14 md:py-20 lg:col-span-6">
             <p className="micro-label text-[#DFB253]">The 90-Day Ritual</p>
             <h2
               id="atelier-heading"
@@ -75,12 +75,12 @@ export function AtelierStory() {
             colour you love. Our studio replies the same day.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row sm:flex-wrap sm:gap-4">
             <a
               href={getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="knots-gold-cta inline-flex items-center gap-2.5 bg-[#120F0D] px-8 py-4 text-[11px] font-semibold tracking-[0.18em] text-[#FAF6EE] uppercase"
+              className="knots-gold-cta inline-flex w-full items-center justify-center gap-2.5 bg-[#120F0D] px-8 py-4 text-[11px] font-semibold tracking-[0.18em] text-[#FAF6EE] uppercase sm:w-auto"
             >
               <MessageCircle className="h-4 w-4 text-[#DFB253]" />
               <span>WhatsApp the Atelier</span>
@@ -90,7 +90,7 @@ export function AtelierStory() {
               href={getInstagramUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 border border-[#1E1916]/25 px-8 py-4 text-[11px] font-medium tracking-[0.18em] text-[#120F0D] uppercase transition-colors hover:border-[#B88728] hover:bg-[#F2EAE0]"
+              className="inline-flex w-full items-center justify-center gap-2.5 border border-[#1E1916]/25 px-8 py-4 text-[11px] font-medium tracking-[0.18em] text-[#120F0D] uppercase transition-colors hover:border-[#B88728] hover:bg-[#F2EAE0] sm:w-auto"
             >
               <Instagram className="h-4 w-4 text-[#8B1E24]" />
               <span>@{BRAND.instagram}</span>
@@ -100,9 +100,9 @@ export function AtelierStory() {
       </section>
 
       {/* Full-width Minimal Luxury Footer */}
-      <footer className="w-full border-t border-[#1E1916]/12 bg-[#F2EAE0] px-6 py-10 text-[#1E1916] md:px-14">
+      <footer className="w-full border-t border-[#1E1916]/12 bg-[#F2EAE0] px-5 py-10 text-center text-[#1E1916] md:px-14 md:text-left">
         <div className="flex w-full flex-col items-center justify-between gap-6 md:flex-row">
-          <div className="flex items-center gap-4">
+          <div className="flex flex-col items-center gap-3 sm:flex-row sm:gap-4">
             <img
               src="/media/logo-sub.png"
               alt=""

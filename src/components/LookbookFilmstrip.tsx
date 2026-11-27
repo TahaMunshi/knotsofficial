@@ -14,20 +14,20 @@ export function LookbookFilmstrip({
       aria-label="Couture Lookbook Filmstrip"
       className="w-full border-b border-[#1E1916]/12 bg-[#FAF6EE]"
     >
-      <div className="flex w-full items-end justify-between border-b border-[#1E1916]/12 px-6 py-8 md:px-14">
+      <div className="flex w-full items-end justify-between border-b border-[#1E1916]/12 px-5 py-7 sm:px-6 sm:py-8 md:px-14">
         <div>
           <p className="micro-label text-[#B88728]">Lookbook Index</p>
           <h2 className="font-editorial mt-1 text-3xl text-[#120F0D] md:text-4xl">
             Every Silhouette at a Glance
           </h2>
         </div>
-        <span className="micro-label hidden text-[#675D54] sm:block">
+        <span className="micro-label text-[#675D54]">
           01 — 0{COUTURE_LOOKS.length}
         </span>
       </div>
 
-      {/* Edge-to-edge sharp filmstrip; hovering each tile crossfades to its macro fabric */}
-      <div className="no-scrollbar grid w-full grid-cols-2 gap-px bg-[#1E1916]/15 sm:grid-cols-3 lg:grid-cols-6">
+      {/* Edge-to-edge sharp filmstrip: horizontal snap-scroll on mobile, 6-col grid on desktop */}
+      <div className="no-scrollbar flex w-full snap-x snap-mandatory gap-px overflow-x-auto bg-[#1E1916]/15 lg:grid lg:grid-cols-6 lg:overflow-visible">
         {COUTURE_LOOKS.map((look, idx) => {
           const active = idx === activeLookIndex;
           return (
@@ -35,7 +35,7 @@ export function LookbookFilmstrip({
               key={look.id}
               type="button"
               onClick={() => onSelectLook(idx)}
-              className="group relative flex flex-col overflow-hidden bg-[#FAF6EE] text-left"
+              className="group relative flex w-[66vw] shrink-0 snap-start flex-col overflow-hidden bg-[#FAF6EE] text-left sm:w-[40vw] lg:w-auto lg:shrink"
             >
               <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#120F0D]">
                 <img
