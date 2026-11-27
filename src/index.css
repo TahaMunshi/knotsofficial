@@ -14,6 +14,7 @@
   --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
   --font-serif: "Bodoni Moda", "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-quote: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-calligraphic: "Great Vibes", "Cormorant Garamond", cursive;
   --font-sans: "Jost", system-ui, -apple-system, sans-serif;
 }
 
@@ -60,6 +61,26 @@
   letter-spacing: -0.01em;
 }
 
+.font-calligraphic {
+  font-family: var(--font-calligraphic);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.text-gold-foil-light {
+  background: linear-gradient(135deg, #f5da94 0%, #dfb253 50%, #c6922c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gold-foil-dark {
+  background: linear-gradient(135deg, #7d5610 0%, #c28e2b 48%, #6d490b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .micro-label {
   font-family: var(--font-sans);
   font-size: 10.5px;
@@ -83,8 +104,7 @@
     0 18px 50px -8px rgba(223, 178, 83, 0.38),
     0 8px 28px -4px rgba(184, 135, 40, 0.28),
     0 20px 44px rgba(12, 9, 7, 0.55),
-    inset 0 1px 0 rgba(255, 232, 179, 0.38),
-    inset 0 -1px 0 rgba(223, 178, 83, 0.16);
+    inset 0 -1px 0 rgba(223, 178, 83, 0.18);
 }
 
 /* Hero crossfade slides */
@@ -106,6 +126,49 @@
 .hero-slide.is-active {
   opacity: 1;
   transform: scale(1);
+}
+
+@keyframes logo-form {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+    clip-path: inset(100% 0 0 0);
+    filter: brightness(1.6) blur(6px);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.98);
+    clip-path: inset(0 0 0 0);
+    filter: brightness(1.25) blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    clip-path: inset(0 0 0 0);
+    filter: brightness(1) blur(0px);
+  }
+}
+
+@keyframes logo-ring-spin {
+  0% {
+    opacity: 0;
+    transform: scale(0.82) rotate(-25deg);
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0.25;
+    transform: scale(1.08) rotate(0deg);
+  }
+}
+
+.animate-logo-form {
+  animation: logo-form 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-logo-ring {
+  animation: logo-ring-spin 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Marquee */

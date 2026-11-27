@@ -102,15 +102,17 @@ export function AtelierStory() {
       {/* Full-width Minimal Luxury Footer */}
       <footer className="w-full border-t border-[#1E1916]/12 bg-[#F2EAE0] px-6 py-10 text-[#1E1916] md:px-14">
         <div className="flex w-full flex-col items-center justify-between gap-6 md:flex-row">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             <img
-              src="/media/logo-mark.png"
+              src="/media/logo-sub.png"
               alt=""
-              className="h-9 w-9 border border-[#B88728]/35 object-cover"
+              className="h-12 w-auto object-contain drop-shadow-[0_2px_8px_rgba(125,86,16,0.25)]"
             />
             <div>
-              <p className="font-editorial text-xl leading-none">{BRAND.name}</p>
-              <p className="mt-1 text-xs text-[#675D54]">
+              <p className="font-calligraphic text-gold-foil-dark text-[30px] leading-none">
+                {BRAND.name}
+              </p>
+              <p className="mt-1.5 text-xs text-[#675D54]">
                 {BRAND.headline} · {BRAND.leadTime}
               </p>
             </div>
